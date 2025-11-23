@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permission Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header Section -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🔒 Permission Analyzer</h1>
+        <p class="subtitle">Privacy-focused permission monitoring</p>
+      </div>
+    </header>
+
+    <!-- Statistics Dashboard -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📍</div>
+        <div class="stat-info">
+          <div class="stat-value" id="locationCount">0</div>
+          <div class="stat-label">Location</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">🎤</div>
+        <div class="stat-info">
+          <div class="stat-value" id="micCount">0</div>
+          <div class="stat-label">Microphone</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📷</div>
+        <div class="stat-info">
+          <div class="stat-value" id="cameraCount">0</div>
+          <div class="stat-label">Camera</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-info">
+          <div class="stat-value" id="clipboardCount">0</div>
+          <div class="stat-label">Clipboard</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">🔔</div>
+        <div class="stat-info">
+          <div class="stat-value" id="notificationCount">0</div>
+          <div class="stat-label">Notifications</div>
+        </div>
+      </div>
+      
+      <div class="stat-card stat-total">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <div class="stat-value" id="totalCount">0</div>
+          <div class="stat-label">Total Logs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="controls">
+      <button id="exportBtn" class="btn btn-primary" title="Export logs as Markdown file">
+        <span>📥</span> Export Logs
+      </button>
+      <button id="clearBtn" class="btn btn-secondary" title="Clear all logged data">
+        <span>🗑️</span> Clear All
+      </button>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <label for="filterSelect">Filter by Permission:</label>
+      <select id="filterSelect" class="filter-select">
+        <option value="all">All Permissions</option>
+        <option value="Location">📍 Location</option>
+        <option value="Microphone">🎤 Microphone</option>
+        <option value="Camera">📷 Camera</option>
+        <option value="Clipboard Read">📋 Clipboard Read</option>
+        <option value="Notifications">🔔 Notifications</option>
+      </select>
+    </div>
+
+    <!-- Logs Display Container -->
+    <div class="logs-container" id="logsContainer">
+      <!-- Empty state - shown when no logs exist -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <p>No permission requests logged yet</p>
+        <small>Browse websites and permission requests will appear here</small>
+      </div>
+      
+      <!-- Log entries will be dynamically inserted here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="privacy-badge">
+        <span>🔐</span> All data stored locally • No tracking • No external requests
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="popup.js"></script>
+</body>
+</html>
